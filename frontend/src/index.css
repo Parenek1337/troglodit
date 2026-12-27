@@ -1,0 +1,1235 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Tektur', sans-serif;
+  background-color: #f6c445;
+  color: #2b2620;
+  min-height: 100vh;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+/* ===== АНИМИРОВАННЫЙ ФОН ===== */
+.pixel-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #f6c445;
+  pointer-events: none;
+}
+
+.pixel-bg-grid {
+  position: absolute;
+  top: -330px;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(28, 110px);
+  grid-template-rows: repeat(18, 110px);
+  animation: driftDiagonal 18s linear infinite;
+  will-change: transform;
+}
+
+.bg-cell {
+  width: 110px;
+  height: 110px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-dot {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 5px;
+  height: 5px;
+  background-color: #e09f24;
+  opacity: 0.7;
+}
+
+.utensil-spin {
+  width: 60px;
+  height: 60px;
+  animation: spinUtensil 10s linear infinite;
+  opacity: 0.9;
+}
+
+.utensil-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
+}
+
+@keyframes driftDiagonal {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-330px, 330px, 0);
+  }
+}
+
+@keyframes spinUtensil {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+
+/* ===== ШАПКА И ЛОГО ===== */
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.hero-logo {
+  width: min(560px, 92vw);
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 0 rgba(43, 38, 32, 0.25));
+}
+
+.hero-subtitle {
+  margin-top: -6px;
+  background-color: #fffdf5;
+  border: 3px solid #2b2d42;
+  box-shadow: 4px 4px 0 #2b2d42;
+  padding: 9px 18px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+}
+
+/* ===== РЕТРО-ОКНО ===== */
+.retro-window {
+  width: min(740px, 96vw);
+  background-color: #f8ecd1;
+  border: 4px solid #2b2d42;
+  box-shadow: 8px 8px 0 #2b2d42;
+}
+
+.window-bar {
+  background-color: #4a6278;
+  border-bottom: 4px solid #2b2d42;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.window-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #2b2d42;
+  display: inline-block;
+}
+
+.dot-red { background-color: #e65c4f; }
+.dot-yellow { background-color: #f4c44e; }
+.dot-green { background-color: #5cb85c; }
+
+.window-close {
+  color: #fffdf5;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  user-select: none;
+}
+
+.window-body {
+  padding: 20px;
+}
+
+.placeholder-box {
+  background-color: #fff9eb;
+  border: 3px dashed #c8b68e;
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #6b5e49;
+}
+/* ===== ФОРМА ВНУТРИ ОКНА ===== */
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-section {
+  background-color: #fff9eb;
+  border: 3px solid #d9c59a;
+  padding: 14px 16px;
+}
+
+.section-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #2b2620;
+  margin-bottom: 12px;
+}
+
+/* Блок 1: Фото + Ручной ввод */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.col-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #3d352a;
+  letter-spacing: 0.4px;
+}
+
+.photo-dropzone {
+  flex: 1;
+  min-height: 130px;
+  background-color: #f3e4c3;
+  border: 3px dashed #bfa574;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 12px;
+  text-align: center;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.photo-dropzone:hover,
+.photo-dropzone.dragging {
+  background-color: #ecd7a8;
+  border-color: #2b2d42;
+}
+
+.dropzone-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #6b5a40;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.camera-badge {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.photo-preview-wrap {
+  position: relative;
+  width: 100%;
+  height: 120px;
+}
+
+.photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid #2b2d42;
+}
+
+.photo-remove-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  background-color: #e65c4f;
+  color: #fff;
+  border: 2px solid #2b2d42;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.manual-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.pixel-input {
+  flex: 1;
+  padding: 8px 10px;
+  font-family: 'Tektur', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: #ffffff;
+  border: 3px solid #c9b58c;
+  color: #2b2620;
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: #2b2d42;
+}
+
+.add-tag-btn {
+  width: 40px;
+  background-color: #f4c44e;
+  border: 3px solid #2b2d42;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  cursor: pointer;
+  color: #2b2620;
+}
+
+.add-tag-btn:hover {
+  background-color: #f7d273;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ingredient-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #f1e1bd;
+  border: 2px solid #cbb382;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3d352a;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: #8c7350;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tag-remove:hover {
+  color: #d94336;
+}
+
+.tags-empty {
+  font-size: 13px;
+  color: #8c7b60;
+}
+
+/* Блок 2: Чекбоксы посуды */
+.appliances-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.pixel-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pixel-checkbox input {
+  display: none;
+}
+
+.checkbox-box {
+  width: 22px;
+  height: 22px;
+  background-color: #fff;
+  border: 3px solid #bfa574;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #2b2620;
+}
+
+.checkbox-box.checked {
+  background-color: #f4b942;
+  border-color: #2b2d42;
+}
+
+/* Блок 3: Ползунок */
+.slider-wrap {
+  padding: 6px 4px 0;
+}
+
+.pixel-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(
+    to right,
+    #f2a93b 0%,
+    #f2a93b var(--progress),
+    #e2d2ae var(--progress),
+    #e2d2ae 100%
+  );
+  border: 3px solid #2b2d42;
+  outline: none;
+  cursor: pointer;
+}
+
+.pixel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 30px;
+  background-color: #f4b942;
+  border: 3px solid #2b2d42;
+  box-shadow: 2px 2px 0 #2b2d42;
+  cursor: pointer;
+}
+
+.pixel-slider::-moz-range-thumb {
+  width: 22px;
+  height: 30px;
+  background-color: #f4b942;
+  border: 3px solid #2b2d42;
+  box-shadow: 2px 2px 0 #2b2d42;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.slider-label-btn {
+  background: none;
+  border: none;
+  font-family: 'Tektur', sans-serif;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  color: #7c6c53;
+  font-size: 14px;
+  text-align: center;
+}
+
+.slider-label-btn:first-child {
+  text-align: left;
+}
+
+.slider-label-btn:last-child {
+  text-align: right;
+}
+
+.slider-label-btn.active {
+  color: #2b2620;
+}
+
+/* Ошибка и главная кнопка */
+.form-error {
+  background-color: #fde2df;
+  border: 3px solid #d94336;
+  color: #9e2218;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.pixel-submit-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: #ffffff;
+  background: linear-gradient(to bottom, #f07b3f 0%, #d94e34 100%);
+  border: 4px solid #2b2d42;
+  box-shadow: 0 5px 0 #2b2d42;
+  padding: 15px 28px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #2b2d42;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.pixel-submit-btn:hover {
+  filter: brightness(1.06);
+}
+
+.pixel-submit-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #2b2d42;
+}
+
+.debug-banner {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background-color: #e6f4ea;
+  border: 3px solid #2b2d42;
+  font-size: 14px;
+  color: #1e4620;
+}
+
+@media (max-width: 620px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== ЭКРАН ЗАГРУЗКИ ===== */
+.pixel-loader-box {
+  background-color: #fff9eb;
+  border: 3px solid #d9c59a;
+  padding: 44px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.loader-icon {
+  font-size: 46px;
+  animation: bouncePan 0.6s steps(2) infinite alternate;
+}
+
+@keyframes bouncePan {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.loader-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #2b2620;
+}
+
+.loader-sub {
+  font-size: 15px;
+  color: #6b5a40;
+  font-weight: 600;
+}
+
+.loader-bar {
+  width: min(340px, 90%);
+  height: 20px;
+  border: 3px solid #2b2d42;
+  background-color: #f1e1bd;
+  padding: 2px;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #f07b3f 0px,
+    #f07b3f 14px,
+    #f4b942 14px,
+    #f4b942 20px
+  );
+  animation: fillBar 1.2s linear forwards;
+}
+
+@keyframes fillBar {
+  from { width: 10%; }
+  to { width: 100%; }
+}
+
+/* ===== ОБЩАЯ ВЕРХНЯЯ ПАНЕЛЬ ===== */
+.view-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pixel-back-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background-color: #fff9eb;
+  border: 3px solid #2b2d42;
+  box-shadow: 3px 3px 0 #2b2d42;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #2b2620;
+}
+
+.pixel-back-btn:hover {
+  background-color: #f4c44e;
+}
+
+.pixel-back-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #2b2d42;
+}
+
+.results-count,
+.detail-time {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #6b5a40;
+}
+
+/* ===== СПИСОК РЕЦЕПТОВ (3 КАРТОЧКИ) ===== */
+.recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.recipe-card {
+  background-color: #fff9eb;
+  border: 3px solid #2b2d42;
+  box-shadow: 4px 4px 0 #2b2d42;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.recipe-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #2b2d42;
+}
+
+.recipe-card-img-wrap {
+  position: relative;
+  height: 145px;
+  border-bottom: 3px solid #2b2d42;
+  overflow: hidden;
+  background-color: #e8d5ae;
+}
+
+.recipe-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background-color: #f4b942;
+  border: 2px solid #2b2d42;
+  padding: 3px 6px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #2b2620;
+}
+
+.match-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background-color: #2b2d42;
+  color: #fffdf5;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recipe-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.recipe-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #2b2620;
+}
+
+.recipe-card-desc {
+  font-size: 13px;
+  color: #6b5a40;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.recipe-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3f2f;
+  padding-top: 6px;
+  border-top: 2px dashed #d9c59a;
+}
+
+.open-recipe-btn {
+  margin-top: 4px;
+  width: 100%;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 9px 6px;
+  background-color: #f07b3f;
+  color: #fff;
+  border: 2px solid #2b2d42;
+  cursor: pointer;
+}
+
+/* ===== КАРТОЧКА РЕЦЕПТА (ДЕТАЛИ) ===== */
+.detail-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+  background-color: #fff9eb;
+  border: 3px solid #d9c59a;
+  padding: 14px;
+}
+
+.detail-img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  border: 3px solid #2b2d42;
+}
+
+.detail-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.detail-badge {
+  align-self: flex-start;
+  background-color: #f4b942;
+  border: 2px solid #2b2d42;
+  padding: 4px 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+}
+
+.detail-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.detail-desc {
+  font-size: 14px;
+  color: #5e4f3a;
+  line-height: 1.4;
+}
+
+.detail-appliances {
+  font-size: 14px;
+  color: #3d352a;
+}
+
+.detail-section {
+  background-color: #fff9eb;
+  border: 3px solid #d9c59a;
+  padding: 14px 16px;
+}
+
+.ingredients-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background-color: #f6ead0;
+  border: 2px solid #d4bf92;
+}
+
+.ingredient-row.is-replaced {
+  background-color: #e4f4e1;
+  border-color: #5a9e52;
+}
+
+.ingredient-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.ingredient-name {
+  font-weight: 700;
+}
+
+.ingredient-amount {
+  background-color: #fffdf5;
+  border: 2px solid #cbb382;
+  padding: 1px 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a3f2f;
+}
+
+.replaced-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b6e24;
+}
+
+.replace-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background-color: #fffdf5;
+  border: 2px solid #2b2d42;
+  box-shadow: 2px 2px 0 #2b2d42;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #2b2620;
+}
+
+.replace-btn:hover:not(:disabled) {
+  background-color: #f4c44e;
+}
+
+.replace-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Шаги приготовления */
+.steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 2px solid #d9c59a;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.step-item:hover {
+  border-color: #2b2d42;
+}
+
+.step-item.done {
+  background-color: #f0eadc;
+  color: #8c7b60;
+  text-decoration: line-through;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  background-color: #f4b942;
+  border: 2px solid #2b2d42;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #2b2620;
+  text-decoration: none;
+}
+
+.step-item.done .step-num {
+  background-color: #5cb85c;
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .recipes-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-hero {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== ПОБЕДНЫЙ ЭКРАН BON APPÉTIT! ===== */
+.bon-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background-color: rgba(12, 12, 16, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: bonFadeIn 0.25s ease-out forwards;
+}
+
+.bon-glow {
+  position: absolute;
+  width: 110vmax;
+  height: 110vmax;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 71, 0.95) 0%,
+    rgba(246, 196, 69, 0.65) 28%,
+    rgba(240, 140, 40, 0.25) 52%,
+    rgba(12, 12, 16, 0) 72%
+  );
+  pointer-events: none;
+  animation: bonPulse 2.4s ease-in-out infinite alternate;
+}
+
+.bon-rays {
+  position: absolute;
+  width: 220vmax;
+  height: 220vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(8, 8, 12, 0.88) 0deg 10deg,
+    transparent 10deg 22.5deg
+  );
+  pointer-events: none;
+  animation: bonSpin 18s linear infinite;
+}
+
+.bon-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  max-width: 92vw;
+  animation: bonPop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+.bon-stars {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 24px;
+  color: #fff6b3;
+  text-shadow: 4px 4px 0 #141418;
+  margin-bottom: 14px;
+  letter-spacing: 10px;
+}
+
+.bon-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(28px, 6vw, 62px);
+  line-height: 1.25;
+  color: #ffe24a;
+  text-shadow:
+    -4px -4px 0 #141418,
+     4px -4px 0 #141418,
+    -4px  4px 0 #141418,
+     4px  4px 0 #141418,
+     0px  9px 0 #141418;
+  margin-bottom: 18px;
+}
+
+.bon-subtitle {
+  background-color: #fffdf5;
+  border: 4px solid #141418;
+  box-shadow: 5px 5px 0 #141418;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #2b2620;
+  margin-bottom: 24px;
+}
+
+.bon-close-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #ffffff;
+  background: linear-gradient(to bottom, #f07b3f 0%, #d94e34 100%);
+  border: 4px solid #141418;
+  box-shadow: 0 6px 0 #141418;
+  padding: 15px 24px;
+  cursor: pointer;
+  text-shadow: 2px 2px 0 #141418;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.bon-close-btn:hover {
+  filter: brightness(1.08);
+}
+
+.bon-close-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #141418;
+}
+
+@keyframes bonFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bonSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bonPulse {
+  from { transform: scale(0.95); }
+  to { transform: scale(1.06); }
+}
+
+@keyframes bonPop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* ===== ИЗБРАННОЕ В ШАПКЕ ОКНА И НА КАРТОЧКАХ ===== */
+.window-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.window-fav-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  background-color: #f4c44e;
+  color: #2b2620;
+  border: 2px solid #2b2d42;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.window-fav-btn:hover,
+.window-fav-btn.active {
+  background-color: #ffe24a;
+}
+
+.fav-card-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(255, 253, 245, 0.92);
+  border: 2px solid #2b2d42;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  color: #7c6c53;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-card-btn.saved {
+  background-color: #ffe24a;
+  color: #2b2620;
+}
+
+.fav-detail-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  background-color: #fff9eb;
+  border: 3px solid #2b2d42;
+  box-shadow: 3px 3px 0 #2b2d42;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #2b2620;
+}
+
+.fav-detail-btn.saved {
+  background-color: #ffe24a;
+}
+
+.empty-fav-box {
+  background-color: #fff9eb;
+  border: 3px dashed #cbb382;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #6b5a40;
+}
+
+/* ===== КБЖУ В КАРТОЧКЕ РЕЦЕПТА ===== */
+.detail-badges-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-time-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b5a40;
+}
+
+.nutrition-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.nutri-box {
+  background-color: #f6ead0;
+  border: 2px solid #2b2d42;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.nutri-box.nutri-kcal {
+  background-color: #ffe599;
+}
+
+.nutri-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #2b2620;
+  line-height: 1.1;
+}
+
+.nutri-lbl {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #5e4f3a;
+  margin-top: 4px;
+}
+
+/* ===== ИНТЕРАКТИВНЫЕ ТАЙМЕРЫ В ШАГАХ ===== */
+.step-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-timer-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.step-timer-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  background-color: #f4c44e;
+  color: #2b2620;
+  border: 2px solid #2b2d42;
+  box-shadow: 2px 2px 0 #2b2d42;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.step-timer-btn.running {
+  background-color: #f07b3f;
+  color: #ffffff;
+  animation: timerBlink 1s steps(2) infinite;
+}
+
+.step-timer-btn.finished {
+  background-color: #5cb85c;
+  color: #ffffff;
+  animation: none;
+}
+
+.step-timer-reset {
+  font-size: 14px;
+  font-weight: 800;
+  background-color: #fffdf5;
+  color: #2b2620;
+  border: 2px solid #2b2d42;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes timerBlink {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.12); }
+}
+
+@media (max-width: 520px) {
+  .nutrition-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.img-loading-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eedcb5;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #6b5a40;
+  animation: timerBlink 1.2s steps(2) infinite;
+}
